@@ -1,5 +1,11 @@
 # rail-plasma
 
+**In plain terms.** A physics simulation of a turbulent plasma runs around the clock, and every
+two seconds its state is hashed into a signed number published at https://ledatic.org/entropy.
+Anyone with an Apple Silicon Mac can take one published record, rerun the same simulation from
+the inputs it names and get the same hash: `bash replay.sh <pulse_id>` prints MATCH or MISMATCH
+(`docs/REPLAY.md`). The rest of this repository is the solvers and the experiments around them.
+
 The entropy beacon behind https://ledatic.org/entropy, and the MHD work around it. Pure Rail,
 compiled by the `rail_native` of a Rail checkout. Moved out of `Ledatic-Empire/rail` on
 2026-10-20 (it lived at `tools/plasma/` and `stdlib/mhd_{kernel,axisym,mpd}.rail`; that tree is
