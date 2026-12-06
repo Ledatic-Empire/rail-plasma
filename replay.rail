@@ -68,7 +68,7 @@ replay rec out =
   let _ = print (cat ["rail_commit    ", field_or frame "rail_commit" "(not recorded)"])
   let _ = print (cat ["plasma_commit  ", field_or frame "plasma_commit" "(not recorded)"])
   let _ = print (cat ["os_build       ", field_or frame "os_build" "(not recorded)"])
-  if head frame != "obj" then
+  if json_kind frame != "obj" then
     let _ = print "NOT_A_PULSE: no frame block"
     2
   else if seed < 0 then
@@ -119,7 +119,7 @@ main =
       2
     else
       let rec = parse_json src
-      if head rec != "obj" then
+      if json_kind rec != "obj" then
         let _ = print (cat ["NOT_A_PULSE: ", path, " is not a JSON object"])
         2
       else replay rec out
